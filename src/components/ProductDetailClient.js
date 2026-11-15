@@ -19,7 +19,7 @@ import { FaStar, FaHeart, FaWhatsapp } from "react-icons/fa";
 import { getDiscountPercent } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
 
-const WHATSAPP_NUMBER = "917726005950";
+const WHATSAPP_NUMBER = "919829593886";
 
 export default function ProductDetailClient({ product, relatedProducts }) {
   const { addToCart, toggleWishlist, isWishlisted, setCartOpen } = useStore();

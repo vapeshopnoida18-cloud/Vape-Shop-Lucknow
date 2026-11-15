@@ -4,7 +4,7 @@ import { FiHeart, FiShoppingCart, FiX, FiPlus, FiMinus } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { useStore } from "@/context/StoreContext";
 
-const WHATSAPP_NUMBER = "917726005950";
+const WHATSAPP_NUMBER = "919829593886";
 
 export default function StoreDrawers() {
   const {

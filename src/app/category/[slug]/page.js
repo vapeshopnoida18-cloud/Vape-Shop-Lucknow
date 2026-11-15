@@ -6,7 +6,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import { CATEGORY_PAGES } from "@/data/locations";
 import { PRODUCTS, getDiscountPercent } from "@/data/products";
 
-const WHATSAPP_NUMBER = "917726005950";
+const WHATSAPP_NUMBER = "919829593886";
 
 export function generateStaticParams() {
   return CATEGORY_PAGES.map((cat) => ({

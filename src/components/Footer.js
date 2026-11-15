@@ -10,8 +10,8 @@ import {
 import { FaWhatsapp } from "react-icons/fa";
 import logo from "@/app/vape shop lucknow logo.png";
 
-const WHATSAPP_NUMBER = "917726005950";
-const WHATSAPP_DISPLAY = "+91 77260 05950";
+const WHATSAPP_NUMBER = "919829593886";
+const WHATSAPP_DISPLAY = "+91 98295 93886";
 
 const CATEGORIES = [
   { label: "Disposable Vapes", href: "/category/disposable-vapes" },

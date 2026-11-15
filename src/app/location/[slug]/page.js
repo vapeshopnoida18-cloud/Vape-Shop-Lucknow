@@ -14,7 +14,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import { LUCKNOW_LOCATIONS } from "@/data/locations";
 import { PRODUCTS, getDiscountPercent } from "@/data/products";
 
-const WHATSAPP_NUMBER = "917726005950";
+const WHATSAPP_NUMBER = "919829593886";
 
 export function generateStaticParams() {
   return LUCKNOW_LOCATIONS.map((loc) => ({
