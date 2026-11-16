@@ -185,7 +185,7 @@ export default async function LocationPage({ params }) {
               href="/#featured"
               className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#1e2223] hover:text-[#C9A24D] transition-colors"
             >
-              <span>View All 25 Products</span>
+              <span>View All Products</span>
               <FiArrowRight className="w-4 h-4" />
             </Link>
           </div>

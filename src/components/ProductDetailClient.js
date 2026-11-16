@@ -82,6 +82,53 @@ export default function ProductDetailClient({ product, relatedProducts }) {
           </span>
         </nav>
 
+        {/* SEO Product Banner */}
+        <section
+          aria-label="Lucknow Express Delivery Banner"
+          className="mb-6 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#1e2223] via-[#2a2f30] to-[#1e2223] p-4 sm:p-6 text-white border border-[#C9A24D]/40 shadow-[0_10px_30px_rgba(30,34,35,0.15)] relative overflow-hidden"
+        >
+          {/* Subtle background glow */}
+          <div
+            className="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-[#C9A24D]/15 blur-2xl pointer-events-none"
+            aria-hidden="true"
+          />
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C9A24D]/20 text-[#E2C16B] text-[11px] sm:text-xs font-bold border border-[#C9A24D]/40 uppercase tracking-wider">
+                <FiZap className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Lucknow Same-Day Express Delivery (30–45 Mins)</span>
+              </div>
+              <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-white">
+                Buy <span className="text-[#E2C16B]">{product.name}</span> Online in Lucknow
+              </h2>
+              <p className="text-xs sm:text-sm text-white/75 max-w-2xl">
+                100% authentic factory-sealed device with scratch QR code verification. Get instant doorstep delivery across Gomti Nagar, Hazratganj, Indira Nagar & all Lucknow areas.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
+              <div className="px-4 py-2 rounded-xl bg-white/10 backdrop-blur-xs border border-white/15 text-center">
+                <span className="block text-[11px] text-white/70 uppercase font-semibold">Special Offer</span>
+                <span className="text-lg sm:text-xl font-bold text-[#E2C16B]">
+                  ₹{product.price.toLocaleString("en-IN")}
+                </span>
+                <span className="text-xs text-white/50 line-through ml-1.5">
+                  ₹{product.originalPrice.toLocaleString("en-IN")}
+                </span>
+              </div>
+              <a
+                href={whatsappOrderUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs sm:text-sm font-bold shadow-md hover:scale-105 active:scale-95 transition-all whitespace-nowrap"
+              >
+                <FaWhatsapp className="w-4 h-4" aria-hidden="true" />
+                <span>Instant Order</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
         {/* Main Product Card */}
         <article className="rounded-3xl border border-[#1e2223]/10 bg-white p-5 sm:p-8 shadow-[0_12px_40px_rgba(30,34,35,0.06)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
@@ -424,7 +471,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
               href="/#featured"
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#1e2223] hover:text-[#C9A24D] transition-colors"
             >
-              <span>View All 25 Products</span>
+              <span>View All Products</span>
               <FiArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
