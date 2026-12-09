@@ -361,7 +361,7 @@ export const PRODUCTS = [
     name: "Elfbar AF5000 Rechargeable Disposable Vape",
     brand: "Elfbar",
     category: "Disposables",
-    price: 1299,
+    price: 1700,
     originalPrice: 1800,
     image: "/productimage/elfbar-af5000-rechargeable-disposable-vape.jpg",
     puffs: "5,000 Puffs",
