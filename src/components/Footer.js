@@ -27,7 +27,10 @@ const LUCKNOW_AREAS = [
   { label: "Vape Store Indira Nagar", href: "/location/indira-nagar" },
   { label: "Vape Delivery Aliganj", href: "/location/aliganj" },
   { label: "Vape Delivery Jankipuram", href: "/location/jankipuram" },
+  { label: "Vape Delivery Mahanagar", href: "/location/mahanagar" },
   { label: "Vape Delivery Aminabad", href: "/location/aminabad" },
+  { label: "Vape Delivery Vikas Nagar", href: "/location/vikas-nagar" },
+  { label: "Vape Delivery Rajajipuram", href: "/location/rajajipuram" },
 ];
 
 const BRANDS = [

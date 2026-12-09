@@ -1,14 +1,20 @@
 import { notFound } from "next/navigation";
 import { PRODUCTS } from "@/data/products";
+import { CATEGORY_PAGES } from "@/data/locations";
+import { SITE_URL, SITE_NAME, absoluteUrl } from "@/lib/site";
 import ProductDetailClient from "@/components/ProductDetailClient";
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://vapeshoplucknow.com";
 
 export function generateStaticParams() {
   return PRODUCTS.map((product) => ({
     slug: product.slug,
   }));
+}
+
+function getCategoryHref(categoryLabel) {
+  const matched = CATEGORY_PAGES.find((c) => c.category === categoryLabel);
+  return matched
+    ? absoluteUrl(`/category/${matched.slug}`)
+    : absoluteUrl("/#featured");
 }
 
 export async function generateMetadata({ params }) {
@@ -17,14 +23,14 @@ export async function generateMetadata({ params }) {
 
   if (!product) {
     return {
-      title: "Product Not Found | Vape Shop Lucknow",
+      title: `Product Not Found | ${SITE_NAME}`,
     };
   }
 
-  const title = `Buy ${product.name} in Lucknow at ₹${product.price.toLocaleString("en-IN")} | Vape Shop Lucknow`;
-  const description = `Order 100% genuine ${product.name} online at Vape Shop Lucknow for ₹${product.price.toLocaleString("en-IN")} (MRP ₹${product.originalPrice.toLocaleString("en-IN")}). Scratch-QR verified with express 30–45 minute delivery across Gomti Nagar, Hazratganj, and all Lucknow sectors. Cash on Delivery & UPI available.`;
-  const pageUrl = `${siteUrl}/product/${product.slug}`;
-  const imageUrl = `${siteUrl}${product.image}`;
+  const title = `Buy ${product.name} in Lucknow at ₹${product.price.toLocaleString("en-IN")} | ${SITE_NAME}`;
+  const description = `Order 100% genuine ${product.name} online at ${SITE_NAME} for ₹${product.price.toLocaleString("en-IN")} (MRP ₹${product.originalPrice.toLocaleString("en-IN")}). Scratch-QR verified with express 30–45 minute delivery across Gomti Nagar, Hazratganj, and all Lucknow sectors. Cash on Delivery & UPI available.`;
+  const pageUrl = absoluteUrl(`/product/${product.slug}`);
+  const imageUrl = absoluteUrl(product.image);
 
   return {
     title,
@@ -46,16 +52,16 @@ export async function generateMetadata({ params }) {
       canonical: pageUrl,
     },
     openGraph: {
-      title: `${product.name} — Vape Shop Lucknow (₹${product.price.toLocaleString("en-IN")})`,
+      title: `${product.name} — ${SITE_NAME} (₹${product.price.toLocaleString("en-IN")})`,
       description,
       url: pageUrl,
-      siteName: "Vape Shop Lucknow",
+      siteName: SITE_NAME,
       images: [
         {
           url: imageUrl,
           width: 800,
           height: 800,
-          alt: `${product.name} — Vape Shop Lucknow`,
+          alt: `${product.name} — ${SITE_NAME}`,
         },
       ],
       type: "website",
@@ -63,7 +69,7 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${product.name} | Vape Shop Lucknow`,
+      title: `${product.name} | ${SITE_NAME}`,
       description,
       images: [imageUrl],
     },
@@ -82,8 +88,9 @@ export default async function ProductDetailPage({ params }) {
     .sort((a, b) => (a.category === product.category ? -1 : 1))
     .slice(0, 4);
 
-  const productUrl = `${siteUrl}/product/${product.slug}`;
-  const imageUrl = `${siteUrl}${product.image}`;
+  const productUrl = absoluteUrl(`/product/${product.slug}`);
+  const imageUrl = absoluteUrl(product.image);
+  const categoryUrl = getCategoryHref(product.category);
 
   const productSchema = {
     "@context": "https://schema.org",
@@ -93,6 +100,7 @@ export default async function ProductDetailPage({ params }) {
     description: product.description,
     sku: product.id,
     mpn: product.slug,
+    category: product.category,
     brand: {
       "@type": "Brand",
       name: product.brand,
@@ -102,13 +110,51 @@ export default async function ProductDetailPage({ params }) {
       url: productUrl,
       priceCurrency: "INR",
       price: product.price,
+      validFrom: "2026-01-01T00:00:00+05:30",
       priceValidUntil: "2027-12-31",
       itemCondition: "https://schema.org/NewCondition",
       availability: "https://schema.org/InStock",
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: {
+          "@type": "MonetaryAmount",
+          value: product.price >= 1500 ? 0 : 49,
+          currency: "INR",
+        },
+        shippingDestination: {
+          "@type": "DefinedRegion",
+          addressCountry: "IN",
+          addressRegion: ["UP"],
+        },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: {
+            "@type": "QuantitativeValue",
+            minValue: 0,
+            maxValue: 0,
+            unitCode: "DAY",
+          },
+          transitTime: {
+            "@type": "QuantitativeValue",
+            minValue: 0,
+            maxValue: 1,
+            unitCode: "DAY",
+          },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "IN",
+        returnPolicyCategory:
+          "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 2,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/FreeReturn",
+      },
       seller: {
         "@type": "Store",
-        name: "Vape Shop Lucknow",
-        url: siteUrl,
+        name: SITE_NAME,
+        url: SITE_URL,
       },
     },
     aggregateRating: {
@@ -128,23 +174,17 @@ export default async function ProductDetailPage({ params }) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: siteUrl,
+        item: SITE_URL,
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: "Products",
-        item: `${siteUrl}/#featured`,
+        name: product.category,
+        item: categoryUrl,
       },
       {
         "@type": "ListItem",
         position: 3,
-        name: product.category,
-        item: `${siteUrl}/category/${product.category.toLowerCase().replace(/ /g, "-")}`,
-      },
-      {
-        "@type": "ListItem",
-        position: 4,
         name: product.name,
         item: productUrl,
       },

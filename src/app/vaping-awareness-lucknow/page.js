@@ -1,10 +1,25 @@
 import Link from "next/link";
 import { FiArrowLeft, FiInfo, FiAlertCircle, FiShield, FiFileText } from "react-icons/fi";
+import { SITE_URL, SITE_NAME, absoluteUrl } from "@/lib/site";
+
+const pageUrl = absoluteUrl("/vaping-awareness-lucknow");
 
 export const metadata = {
-  title: "Vaping Awareness in Lucknow – Health & Legal Information",
+  title: `Vaping Awareness in Lucknow – Health & Legal Information | ${SITE_NAME}`,
   description:
-    "Informational resources about vaping, nicotine risks, health awareness and e-cigarette regulations in India.",
+    "Informational resources about vaping, nicotine risks, health awareness and e-cigarette regulations in Lucknow, India.",
+  alternates: {
+    canonical: pageUrl,
+  },
+  openGraph: {
+    title: `Vaping Awareness in Lucknow – Health & Legal Information | ${SITE_NAME}`,
+    description:
+      "Informational resources about vaping, nicotine risks, health awareness and e-cigarette regulations in India.",
+    url: pageUrl,
+    type: "article",
+    locale: "en_IN",
+    siteName: SITE_NAME,
+  },
 };
 
 const TOPICS = [
@@ -43,8 +58,31 @@ const TOPICS = [
 ];
 
 export default function VapingAwarenessPage() {
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Vaping Awareness Lucknow",
+        item: pageUrl,
+      },
+    ],
+  };
+
   return (
     <div className="bg-white text-[#1e2223] py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <div className="max-w-4xl mx-auto">
         <Link
           href="/#awareness"

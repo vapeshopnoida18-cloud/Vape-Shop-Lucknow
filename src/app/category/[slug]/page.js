@@ -5,6 +5,7 @@ import { FiArrowRight, FiShield, FiClock } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { CATEGORY_PAGES } from "@/data/locations";
 import { PRODUCTS, getDiscountPercent } from "@/data/products";
+import { SITE_URL, SITE_NAME, absoluteUrl } from "@/lib/site";
 
 const WHATSAPP_NUMBER = "919829593886";
 
@@ -20,9 +21,11 @@ export async function generateMetadata({ params }) {
 
   if (!category) {
     return {
-      title: "Category Not Found | Vape Shop Lucknow",
+      title: `Category Not Found | ${SITE_NAME}`,
     };
   }
+
+  const pageUrl = absoluteUrl(`/category/${category.slug}`);
 
   return {
     title: category.title,
@@ -32,13 +35,23 @@ export async function generateMetadata({ params }) {
       `${category.name} Lucknow`,
       `Buy ${category.name} Lucknow`,
       "Vape Shop Lucknow",
+      "Vape Delivery Lucknow",
     ],
+    alternates: {
+      canonical: pageUrl,
+    },
     openGraph: {
       title: category.title,
       description: category.description,
+      url: pageUrl,
       type: "website",
       locale: "en_IN",
-      siteName: "Vape Shop Lucknow",
+      siteName: SITE_NAME,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: category.title,
+      description: category.description,
     },
   };
 }
@@ -53,6 +66,45 @@ export default async function CategoryPage({ params }) {
 
   const filteredProducts = PRODUCTS.filter((p) => p.category === cat.category);
   const otherCategories = CATEGORY_PAGES.filter((c) => c.slug !== cat.slug);
+  const pageUrl = absoluteUrl(`/category/${cat.slug}`);
+
+  const categorySchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: cat.title,
+    description: cat.description,
+    url: pageUrl,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: filteredProducts.length,
+      itemListElement: filteredProducts.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: absoluteUrl(`/product/${product.slug}`),
+        name: product.name,
+      })),
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: cat.name,
+        item: pageUrl,
+      },
+    ],
+  };
 
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     `Hi Vape Shop Lucknow, I want to order from ${cat.name}.`
@@ -60,6 +112,14 @@ export default async function CategoryPage({ params }) {
 
   return (
     <div className="bg-white text-[#1e2223] py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(categorySchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <div className="max-w-7xl mx-auto">
         {/* Breadcrumb */}
         <nav

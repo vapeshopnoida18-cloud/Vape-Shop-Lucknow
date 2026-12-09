@@ -1,23 +1,21 @@
 import { PRODUCTS } from "../data/products.js";
 import { LUCKNOW_LOCATIONS, CATEGORY_PAGES } from "../data/locations.js";
+import { SITE_URL, absoluteUrl } from "../lib/site.js";
 
-const baseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://vapeshoplucknow.com";
+const LAST_MODIFIED = new Date("2026-12-09T00:00:00.000Z");
 
 export default function sitemap() {
-  const now = new Date();
-
   // 1. Static Core Pages
   const staticRoutes = [
     {
-      url: `${baseUrl}`,
-      lastModified: now,
+      url: SITE_URL,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "daily",
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/vaping-awareness-lucknow`,
-      lastModified: now,
+      url: absoluteUrl("/vaping-awareness-lucknow"),
+      lastModified: LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 0.8,
     },
@@ -25,24 +23,24 @@ export default function sitemap() {
 
   // 2. Category Pages
   const categoryRoutes = CATEGORY_PAGES.map((cat) => ({
-    url: `${baseUrl}/category/${cat.slug}`,
-    lastModified: now,
+    url: absoluteUrl(`/category/${cat.slug}`),
+    lastModified: LAST_MODIFIED,
     changeFrequency: "daily",
     priority: 0.9,
   }));
 
   // 3. Lucknow Location / Area Pages for Local SEO Ranking
   const locationRoutes = LUCKNOW_LOCATIONS.map((loc) => ({
-    url: `${baseUrl}/location/${loc.slug}`,
-    lastModified: now,
+    url: absoluteUrl(`/location/${loc.slug}`),
+    lastModified: LAST_MODIFIED,
     changeFrequency: "daily",
     priority: 0.9,
   }));
 
-  // 4. Dynamic 25 Product Detail Routes
+  // 4. Dynamic Product Detail Routes
   const productRoutes = PRODUCTS.map((product) => ({
-    url: `${baseUrl}/product/${product.slug}`,
-    lastModified: now,
+    url: absoluteUrl(`/product/${product.slug}`),
+    lastModified: LAST_MODIFIED,
     changeFrequency: "daily",
     priority: 0.9,
   }));

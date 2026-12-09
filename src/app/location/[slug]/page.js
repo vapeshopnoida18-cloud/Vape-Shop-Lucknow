@@ -13,6 +13,7 @@ import {
 import { FaWhatsapp } from "react-icons/fa";
 import { LUCKNOW_LOCATIONS } from "@/data/locations";
 import { PRODUCTS, getDiscountPercent } from "@/data/products";
+import { SITE_URL, SITE_NAME, WHATSAPP_E164, absoluteUrl } from "@/lib/site";
 
 const WHATSAPP_NUMBER = "919829593886";
 
@@ -28,27 +29,39 @@ export async function generateMetadata({ params }) {
 
   if (!loc) {
     return {
-      title: "Location Not Found | Vape Shop Lucknow",
+      title: `Location Not Found | ${SITE_NAME}`,
     };
   }
+
+  const pageUrl = absoluteUrl(`/location/${loc.slug}`);
 
   return {
     title: loc.title,
     description: loc.description,
     keywords: [
       `Vape Shop in ${loc.name}`,
+      `Vape Shop ${loc.name} Lucknow`,
       `Vape Delivery ${loc.name} Lucknow`,
       `Buy Vape ${loc.name}`,
       `Disposable Vape ${loc.name}`,
       `Vape Store ${loc.name}`,
       "Vape Shop Lucknow",
     ],
+    alternates: {
+      canonical: pageUrl,
+    },
     openGraph: {
       title: loc.title,
       description: loc.description,
+      url: pageUrl,
       type: "website",
       locale: "en_IN",
-      siteName: "Vape Shop Lucknow",
+      siteName: SITE_NAME,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: loc.title,
+      description: loc.description,
     },
   };
 }
@@ -63,6 +76,48 @@ export default async function LocationPage({ params }) {
 
   const otherLocations = LUCKNOW_LOCATIONS.filter((l) => l.slug !== loc.slug);
   const featuredProducts = PRODUCTS.slice(0, 8);
+  const pageUrl = absoluteUrl(`/location/${loc.slug}`);
+
+  const localServiceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `Express Vape Delivery in ${loc.name}, Lucknow`,
+    description: loc.description,
+    url: pageUrl,
+    serviceType: "Vape & E-Liquid Express Delivery",
+    provider: {
+      "@type": "Store",
+      "@id": `${SITE_URL}/#store`,
+      name: SITE_NAME,
+      telephone: WHATSAPP_E164,
+    },
+    areaServed: [
+      { "@type": "Place", name: `${loc.name}, Lucknow` },
+      ...loc.areas.map((area) => ({
+        "@type": "Place",
+        name: `${area}, ${loc.name}, Lucknow`,
+      })),
+    ],
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: `${loc.name}, Lucknow`,
+        item: pageUrl,
+      },
+    ],
+  };
 
   const whatsappOrderUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     `Hi Vape Shop Lucknow, I want to order for delivery in ${loc.name}, Lucknow.`
@@ -70,6 +125,14 @@ export default async function LocationPage({ params }) {
 
   return (
     <div className="bg-white text-[#1e2223] py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localServiceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <div className="max-w-7xl mx-auto">
         {/* Breadcrumb */}
         <nav
