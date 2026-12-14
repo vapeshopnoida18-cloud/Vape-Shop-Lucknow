@@ -8,10 +8,11 @@ import {
   FiAlertTriangle,
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
+import { WhatsAppLink, PhoneText } from "@/components/DynamicContact";
 import logo from "@/app/vape shop lucknow logo.png";
 
-const WHATSAPP_NUMBER = "919829593886";
-const WHATSAPP_DISPLAY = "+91 98295 93886";
+const FOOTER_WHATSAPP_MESSAGE =
+  "Hi Vape Shop Lucknow, I would like to connect with support / place an order.";
 
 const CATEGORIES = [
   { label: "Disposable Vapes", href: "/category/disposable-vapes" },
@@ -76,10 +77,6 @@ const SEO_KEYWORDS = [
 ];
 
 export default function Footer() {
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    "Hi Vape Shop Lucknow, I would like to connect with support / place an order."
-  )}`;
-
   return (
     <footer
       aria-label="Vape Shop Lucknow Footer"
@@ -124,15 +121,15 @@ export default function Footer() {
               </li>
 
               <li>
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <WhatsAppLink
+                  message={FOOTER_WHATSAPP_MESSAGE}
                   className="inline-flex items-center gap-2.5 text-[#E2C16B] font-semibold hover:underline"
                 >
                   <FaWhatsapp className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>WhatsApp: {WHATSAPP_DISPLAY} (Chat &amp; Order)</span>
-                </a>
+                  <span>
+                    WhatsApp: <PhoneText /> (Chat &amp; Order)
+                  </span>
+                </WhatsAppLink>
               </li>
 
               <li className="flex items-center gap-2.5">
@@ -216,15 +213,13 @@ export default function Footer() {
             </ul>
 
             <div className="pt-2">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <WhatsAppLink
+                message={FOOTER_WHATSAPP_MESSAGE}
                 className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#E2C16B] hover:underline"
               >
                 <span>Live WhatsApp Support</span>
                 <FiExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
+              </WhatsAppLink>
             </div>
           </div>
         </div>

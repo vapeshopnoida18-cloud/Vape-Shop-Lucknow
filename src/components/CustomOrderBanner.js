@@ -1,7 +1,9 @@
 import { FiExternalLink, FiBox } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
+import { WhatsAppLink } from "@/components/DynamicContact";
 
-const WHATSAPP_NUMBER = "919829593886";
+const CUSTOM_ORDER_WHATSAPP_MESSAGE =
+  "Hi Vape Shop Lucknow, I am looking for a specific device, pod cartridge, or coil.";
 
 export const customOrderSeo = {
   title: "Custom Vape Devices, Pod Cartridges & Coils | Vape Shop Lucknow",
@@ -10,10 +12,6 @@ export const customOrderSeo = {
 };
 
 export default function CustomOrderBanner() {
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    "Hi Vape Shop Lucknow, I am looking for a specific device, pod cartridge, or coil."
-  )}`;
-
   return (
     <section
       aria-labelledby="custom-order-heading"
@@ -51,16 +49,14 @@ export default function CustomOrderBanner() {
             </div>
           </div>
 
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <WhatsAppLink
+            message={CUSTOM_ORDER_WHATSAPP_MESSAGE}
             className="inline-flex items-center justify-center gap-2.5 h-11 px-6 rounded-full bg-[#1e2223] text-[#E2C16B] text-sm font-semibold border border-[#C9A24D]/55 shadow-[0_6px_20px_rgba(30,34,35,0.18)] hover:bg-[#2a2f30] hover:border-[#E2C16B] transition-all shrink-0"
           >
             <FaWhatsapp className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Ask on WhatsApp</span>
             <FiExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
-          </a>
+          </WhatsAppLink>
         </div>
       </div>
     </section>

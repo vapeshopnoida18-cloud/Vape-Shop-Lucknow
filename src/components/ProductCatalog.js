@@ -17,8 +17,6 @@ import {
 } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
 
-const WHATSAPP_NUMBER = "919829593886";
-
 export const productCatalogSeo = {
   title: "Best Selling Vapes & Pod Kits in Lucknow | Vape Shop Lucknow",
   description:
@@ -27,7 +25,8 @@ export const productCatalogSeo = {
 
 export default function ProductCatalog() {
   const [selectedCategory, setSelectedCategory] = useState("All Products");
-  const { addToCart, toggleWishlist, isWishlisted, setCartOpen } = useStore();
+  const { addToCart, toggleWishlist, isWishlisted, setCartOpen, getWhatsAppUrl } =
+    useStore();
 
   const filteredProducts =
     selectedCategory === "All Products"
@@ -102,11 +101,10 @@ export default function ProductCatalog() {
               product.originalPrice
             );
             const wishlisted = isWishlisted(product.id);
-            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-              `Hi Vape Shop Lucknow, I want to order: ${product.name} (₹${product.price.toLocaleString(
-                "en-IN"
-              )})`
-            )}`;
+            const whatsappMessage = `Hi Vape Shop Lucknow, I want to order: ${product.name} (₹${product.price.toLocaleString(
+              "en-IN"
+            )})`;
+            const whatsappUrl = getWhatsAppUrl(whatsappMessage);
 
             return (
               <article
@@ -212,6 +210,8 @@ export default function ProductCatalog() {
 
                     <a
                       href={whatsappUrl}
+                      data-whatsapp-link=""
+                      data-whatsapp-text={whatsappMessage}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center justify-center gap-1 h-8 sm:h-9 rounded-full bg-[#1e2223] text-[#E2C16B] text-[11px] sm:text-xs font-semibold border border-[#C9A24D]/45 hover:bg-[#2a2f30] transition-all"

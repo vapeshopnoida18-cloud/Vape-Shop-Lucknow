@@ -3,7 +3,14 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { StoreProvider } from "@/context/StoreContext";
-import { SITE_URL, SITE_NAME, WHATSAPP_E164, absoluteUrl } from "@/lib/site";
+import {
+  SITE_URL,
+  SITE_NAME,
+  WHATSAPP_E164,
+  EMBED_SCRIPT_URL,
+  EMBED_SITE_SLUG,
+  absoluteUrl,
+} from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -170,6 +177,11 @@ export default function RootLayout({ children }) {
           <Footer />
           <FloatingWhatsApp />
         </StoreProvider>
+        <script
+          src={EMBED_SCRIPT_URL}
+          data-site={EMBED_SITE_SLUG}
+          defer
+        />
       </body>
     </html>
   );

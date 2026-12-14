@@ -19,10 +19,9 @@ import { FaStar, FaHeart, FaWhatsapp } from "react-icons/fa";
 import { getDiscountPercent } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
 
-const WHATSAPP_NUMBER = "919829593886";
-
 export default function ProductDetailClient({ product, relatedProducts }) {
-  const { addToCart, toggleWishlist, isWishlisted, setCartOpen } = useStore();
+  const { addToCart, toggleWishlist, isWishlisted, setCartOpen, getWhatsAppUrl } =
+    useStore();
   const [selectedFlavor, setSelectedFlavor] = useState(
     product.flavors?.[0] || ""
   );
@@ -40,11 +39,10 @@ export default function ProductDetailClient({ product, relatedProducts }) {
     setCartOpen(true);
   };
 
-  const whatsappOrderUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hi Vape Shop Lucknow, I want to order:\n\nProduct: ${product.name}\nVariant/Flavor: ${
-      selectedFlavor || "Standard"
-    }\nQuantity: ${quantity}\nTotal: ₹${totalPrice.toLocaleString("en-IN")}`
-  )}`;
+  const whatsappOrderText = `Hi Vape Shop Lucknow, I want to order:\n\nProduct: ${product.name}\nVariant/Flavor: ${
+    selectedFlavor || "Standard"
+  }\nQuantity: ${quantity}\nTotal: ₹${totalPrice.toLocaleString("en-IN")}`;
+  const whatsappOrderUrl = getWhatsAppUrl(whatsappOrderText);
 
   const specs = [
     { label: "Brand", value: product.brand },
@@ -118,6 +116,8 @@ export default function ProductDetailClient({ product, relatedProducts }) {
               </div>
               <a
                 href={whatsappOrderUrl}
+                data-whatsapp-link=""
+                data-whatsapp-text={whatsappOrderText}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs sm:text-sm font-bold shadow-md hover:scale-105 active:scale-95 transition-all whitespace-nowrap"
@@ -340,6 +340,8 @@ export default function ProductDetailClient({ product, relatedProducts }) {
                 <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <a
                     href={whatsappOrderUrl}
+                    data-whatsapp-link=""
+                    data-whatsapp-text={whatsappOrderText}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 h-12 rounded-full bg-[#1e2223] text-[#E2C16B] text-sm font-bold border border-[#C9A24D]/55 shadow-[0_6px_20px_rgba(30,34,35,0.18)] hover:bg-[#2a2f30] transition-all"

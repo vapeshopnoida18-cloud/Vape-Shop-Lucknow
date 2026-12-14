@@ -4,8 +4,6 @@ import { FiHeart, FiShoppingCart, FiX, FiPlus, FiMinus } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { useStore } from "@/context/StoreContext";
 
-const WHATSAPP_NUMBER = "919829593886";
-
 export default function StoreDrawers() {
   const {
     cart,
@@ -22,22 +20,22 @@ export default function StoreDrawers() {
     updateQuantity,
     clearCart,
     toggleWishlist,
+    getWhatsAppUrl,
   } = useStore();
 
-  const buildWhatsAppOrderUrl = () => {
+  const buildWhatsAppOrderMessage = () => {
     const lines = cart.map(
       (item, idx) =>
         `${idx + 1}. ${item.name} x${item.quantity} - ₹${(
           item.price * item.quantity
         ).toLocaleString("en-IN")}`
     );
-    const message = `Hi Vape Shop Lucknow, I want to place an order:\n\n${lines.join(
+    return `Hi Vape Shop Lucknow, I want to place an order:\n\n${lines.join(
       "\n"
     )}\n\nTotal: ₹${cartTotal.toLocaleString("en-IN")}`;
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-      message
-    )}`;
   };
+
+  const whatsappOrderMessage = buildWhatsAppOrderMessage();
 
   if (!cartOpen && !wishlistOpen) return null;
 
@@ -246,7 +244,9 @@ export default function StoreDrawers() {
                   Clear
                 </button>
                 <a
-                  href={buildWhatsAppOrderUrl()}
+                  href={getWhatsAppUrl(whatsappOrderMessage)}
+                  data-whatsapp-link=""
+                  data-whatsapp-text={whatsappOrderMessage}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 h-11 rounded-full bg-[#1e2223] text-[#E2C16B] text-sm font-semibold border border-[#C9A24D]/50 flex items-center justify-center gap-2 hover:bg-[#2a2f30] transition-colors"

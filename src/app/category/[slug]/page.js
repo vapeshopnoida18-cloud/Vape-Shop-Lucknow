@@ -6,8 +6,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import { CATEGORY_PAGES } from "@/data/locations";
 import { PRODUCTS, getDiscountPercent } from "@/data/products";
 import { SITE_URL, SITE_NAME, absoluteUrl } from "@/lib/site";
-
-const WHATSAPP_NUMBER = "919829593886";
+import { WhatsAppLink } from "@/components/DynamicContact";
 
 export function generateStaticParams() {
   return CATEGORY_PAGES.map((cat) => ({
@@ -106,9 +105,7 @@ export default async function CategoryPage({ params }) {
     ],
   };
 
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hi Vape Shop Lucknow, I want to order from ${cat.name}.`
-  )}`;
+  const whatsappMessage = `Hi Vape Shop Lucknow, I want to order from ${cat.name}.`;
 
   return (
     <div className="bg-white text-[#1e2223] py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
@@ -164,15 +161,13 @@ export default async function CategoryPage({ params }) {
               </span>
             </div>
 
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <WhatsAppLink
+              message={whatsappMessage}
               className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-[#1e2223] text-[#E2C16B] text-xs sm:text-sm font-bold border border-[#C9A24D]/50 hover:bg-[#2a2f30] transition-all shadow-md shrink-0"
             >
               <FaWhatsapp className="w-4 h-4" />
               <span>Order via WhatsApp</span>
-            </a>
+            </WhatsAppLink>
           </div>
         </header>
 

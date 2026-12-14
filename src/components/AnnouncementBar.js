@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WhatsAppLink } from "@/components/DynamicContact";
 
 const ANNOUNCEMENTS = [
   {
@@ -19,8 +20,7 @@ const ANNOUNCEMENTS = [
   },
   {
     text: "21+ Adults Only • Need Help? Chat on WhatsApp",
-    href: "https://wa.me/919829593886?text=Hi%20Vape%20Shop%20Lucknow%2C%20I%20need%20help%20with%20an%20order.",
-    isExternal: true,
+    whatsappMessage: "Hi Vape Shop Lucknow, I need help with an order.",
   },
 ];
 
@@ -51,7 +51,15 @@ function AnnouncementTrack({ isDuplicate = false }) {
             className="inline-block w-1.5 h-1.5 rounded-full bg-[#C9A24D] shrink-0"
             aria-hidden="true"
           />
-          {item.href ? (
+          {item.whatsappMessage ? (
+            <WhatsAppLink
+              message={item.whatsappMessage}
+              tabIndex={isDuplicate ? -1 : undefined}
+              className="hover:text-[#E2C16B] transition-colors underline-offset-2 hover:underline"
+            >
+              {item.text}
+            </WhatsAppLink>
+          ) : item.href ? (
             <Link
               href={item.href}
               target={item.isExternal ? "_blank" : undefined}

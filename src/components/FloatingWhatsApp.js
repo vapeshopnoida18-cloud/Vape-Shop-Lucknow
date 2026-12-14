@@ -1,11 +1,10 @@
 import { FaWhatsapp } from "react-icons/fa";
+import { WhatsAppLink } from "@/components/DynamicContact";
 
-const WHATSAPP_NUMBER = "919829593886";
+const FLOATING_WHATSAPP_MESSAGE =
+  "Hi Vape Shop Lucknow, I would like to place an order.";
 
 export default function FloatingWhatsApp() {
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    "Hi Vape Shop Lucknow, I would like to place an order."
-  )}`;
 
   return (
     <aside
@@ -18,10 +17,8 @@ export default function FloatingWhatsApp() {
       </span>
 
       {/* WhatsApp Floating Button */}
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
+      <WhatsAppLink
+        message={FLOATING_WHATSAPP_MESSAGE}
         aria-label="Chat and Order on WhatsApp"
         className="relative flex items-center justify-center w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-[#25D366] text-white shadow-[0_8px_25px_rgba(37,211,102,0.45)] hover:bg-[#20ba5a] hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-[#25D366]/40"
       >
@@ -42,7 +39,7 @@ export default function FloatingWhatsApp() {
           className="absolute top-0.5 right-0.5 w-3.5 h-3.5 bg-emerald-300 border-2 border-white rounded-full z-20 shadow-sm"
           aria-hidden="true"
         />
-      </a>
+      </WhatsAppLink>
     </aside>
   );
 }
